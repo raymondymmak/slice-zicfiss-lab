@@ -23,14 +23,14 @@ Raw captures are in `logs/verified_output.txt`. The kernel CFI lines from `.conf
 LAB_ISA=rv64imafdcbv_zic64b_zicbom_zicbop_zicboz_ziccamoa_ziccif_zicclsm_ziccrse_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zimop_zmmul_za64rs_zaamo_zalrsc_zawrs_zfa_zfhmin_zca_zcb_zcd_zcmop_zba_zbb_zbs_zkt_zvbb_zve32f_zve32x_zve64d_zve64f_zve64x_zvfhmin_zvkb_zvkt_zvl128b_zvl32b_zvl64b_supm_zicfiss_zicfilp_zkr_sstc
 ```
 
-Working trees live in the container volume at `/work`. This Git repo is mounted at `/host`.
+Working trees live in the container volume at `/work`. This Git repo is mounted at `/host`. Run the Docker commands from the repo root so `/host/01-spike-bringup/` is visible in the container.
 
 ## Reproduce
 
 1. Build the image and start the lab container:
 
 ```bash
-docker build -t zicfiss-lab .
+docker build -t zicfiss-lab -f 01-spike-bringup/Dockerfile .
 docker run -dit --name zicfiss-dev \
   -v zicfiss-work:/work \
   -v "$(pwd)":/host \
@@ -50,7 +50,7 @@ git submodule update --init --recursive
 ```bash
 riscv64-linux-gnu-gcc -O2 -static \
   -march="$LAB_ISA" -mabi=lp64d -fcf-protection=return \
-  /host/fib_cfi.c -o /work/fib_cfi
+  /host/01-spike-bringup/fib_cfi.c -o /work/fib_cfi
 cp /work/fib_cfi /work/initramfs/fib_cfi
 cd /work/initramfs
 find . | cpio -o -H newc > /work/initramfs.cpio
@@ -85,4 +85,5 @@ find . | cpio -o -H newc > /work/initramfs.cpio
 - `logs/commands.sh` — exact build, boot, capture commands, and the recorded outcomes
 - `logs/kernel_cfi.config` — `CONFIG_RISCV_USER_CFI=y` and related lines from the live kernel `.config`
 - `logs/verified_output.txt` — raw `/fib_cfi`, `/fib_cfi --smash`, and `ssp` trace excerpts
-- `AGENTS.md` — lab paths, durable commands, and current status
+- `AGENTS.md` — Project 1 durable commands, Docker rebuild, and current status
+- `../AGENTS.md` — repo-wide lab paths, Git rules, and logging

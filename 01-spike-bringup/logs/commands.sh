@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 # Lab command log for slice-zicfiss-lab.
+# 2026-12-31: Project 1 files moved from the repo root into 01-spike-bringup/.
+# Historical commands below still use the old /host/fib_cfi.c and /host/logs/
+# paths. New compiles should use /host/01-spike-bringup/fib_cfi.c.
+# Docker build from the repo root is now:
+#   docker build -t zicfiss-lab -f 01-spike-bringup/Dockerfile .
 # This is a reconstructed record of commands that actually ran, plus the
 # failures. It is not a live bash history export: the container had no
 # /root/.bash_history.
@@ -402,4 +407,23 @@ grep -n -E "USER_CFI|USER_SHADOW|SHADOW_STACK|CONFIG_MMU=|CONFIG_64BIT=|CONFIG_R
 #   epc=0x107ee (sspopchk ra), badaddr=0x3, cause=0x12
 # SMASH_EXIT:0 in the log is the capture script echo after the child died
 # ssp trace: 0x00007fffb437e000 -> 0x00007fffb437dff8 -> 0x00007fffb437e000
+
+# =============================================================================
+# 2026-12-31  Mac: move Project 1 files into 01-spike-bringup/
+# =============================================================================
+mkdir -p 01-spike-bringup
+git mv Dockerfile 01-spike-bringup/Dockerfile
+git mv fib_cfi.c 01-spike-bringup/fib_cfi.c
+git mv logs 01-spike-bringup/logs
+git mv README.md 01-spike-bringup/README.md
+# then restored a root README.md as the phase index
+# Docker build from repo root: docker build -t zicfiss-lab -f 01-spike-bringup/Dockerfile .
+# fib_cfi compile path: /host/01-spike-bringup/fib_cfi.c
+
+# =============================================================================
+# 2026-12-31  Mac: split agent notes by phase
+# =============================================================================
+# Root AGENTS.md now keeps only repo-wide paths, Git rules, and logging.
+# Project 1 durable commands and status moved to 01-spike-bringup/AGENTS.md.
+# updated 01-spike-bringup/README.md layout to point at that phase AGENTS.md
 
