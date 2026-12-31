@@ -1,0 +1,225 @@
+/* Shadow-Stack Lab — light lab-notes theme: flat, hairlines, no decoration. */
+
+:root {
+  --page: #faf9f6;
+  --surface: #f5f5f3;
+  --panel: #ffffff;
+  --line: #e5e5e0;
+  --ink: #171717;
+  --muted: #555550;
+  --code-bg: #f4f4f1;
+  --slate: #3e5c76;
+  --amber: #9a5b12;
+  --crimson: #a61c1c;
+  --crimson-bg: #fdf1f0;
+  --green: #35704a;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.65;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  background: var(--code-bg);
+  color: var(--ink);
+  padding: 0.08em 0.3em;
+  border-radius: 3px;
+}
+
+button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--slate);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--slate);
+  outline-offset: 2px;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3.5rem;
+}
+
+/* Hero — plain text, no callouts. */
+
+.hero {
+  padding: 1rem 0 1.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  margin: 0 0 0.8rem;
+  font-weight: 700;
+}
+
+.hero-sub {
+  color: var(--muted);
+  max-width: 720px;
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+/* Sticky progress + chapter jump links (never hides content). */
+
+.waterfall-progress {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--page);
+  border-bottom: 1px solid var(--line);
+  padding: 0.6rem 0 0.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.wp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  justify-content: center;
+}
+
+.wp-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.wp-links a:hover,
+.wp-links a:focus-visible {
+  color: var(--ink);
+}
+
+.wp-links a.is-active {
+  color: var(--slate);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wp-bar {
+  height: 2px;
+  background: var(--line);
+  margin-top: 0.55rem;
+}
+
+.wp-bar span {
+  display: block;
+  height: 100%;
+  background: var(--slate);
+  transition: width 0.1s linear;
+}
+
+.wp-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.wp-parts a {
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.wp-parts a:hover,
+.wp-parts a:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Chapters — plain numbered headings, hairline rules, prose on page bg. */
+
+.lab-anchor {
+  scroll-margin-top: 4.5rem;
+}
+
+.chapter-head {
+  max-width: 720px;
+  margin: 2.6rem 0 1.1rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.chapter-head h2 {
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+}
+
+.chapter-blurb {
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Shared bits for components. */
+
+.fault-banner {
+  background: var(--crimson-bg);
+  border: 1px solid var(--crimson);
+  color: var(--crimson);
+  border-radius: 4px;
+  padding: 0.7rem 1rem;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: var(--ink);
+}
+
+td {
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+}

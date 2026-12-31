@@ -1,0 +1,423 @@
+/* Scoped to the Learning path so this file can ship on its own. */
+
+.learning {
+  --learn-ink: #171717;
+  --learn-muted: #555550;
+  --learn-paper: #faf9f6;
+  --learn-card: #ffffff;
+  --learn-line: #e5e5e0;
+  --learn-accent: #3e5c76;
+  --learn-accent-soft: #eef2f5;
+  --learn-warn: #9a5b12;
+  --learn-warn-soft: #fbf3e4;
+  --learn-ok: #35704a;
+  --learn-ok-soft: #edf5ef;
+  --learn-bad: #a61c1c;
+  --learn-bad-soft: #fbeae9;
+  --learn-shadow: none;
+  color: var(--learn-ink);
+  background: transparent;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+  line-height: 1.6;
+  padding: 1.25rem 0 2.5rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.learning *,
+.learning *::before,
+.learning *::after {
+  box-sizing: border-box;
+}
+
+.learning h1,
+.learning h2,
+.learning h3,
+.learning h4 {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+}
+
+.learning h1 {
+  font-size: 1.85rem;
+}
+
+.learning h2 {
+  font-size: 1.35rem;
+}
+
+.learning h3 {
+  font-size: 1.08rem;
+}
+
+.learning p,
+.learning li,
+.learning label,
+.learning button,
+.learning input,
+.learning summary {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.learning code,
+.learning .learn-mono {
+  font-family: "IBM Plex Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.learning a {
+  color: var(--learn-accent);
+}
+
+.learn-hero {
+  margin-bottom: 1.25rem;
+}
+
+.learn-lead {
+  color: var(--learn-muted);
+  margin: 0.4rem 0 0.9rem;
+  max-width: 62ch;
+}
+
+.learn-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.learn-jump a,
+.learn-chip,
+.learn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 4px;
+  border: 1px solid var(--learn-line);
+  background: #fff;
+  color: var(--learn-ink);
+  text-decoration: none;
+  padding: 0.28rem 0.75rem;
+  font-size: 0.86rem;
+}
+
+.learn-btn {
+  cursor: pointer;
+}
+
+.learn-btn:hover,
+.learn-jump a:hover {
+  border-color: var(--learn-accent);
+}
+
+.learn-btn-primary {
+  background: var(--learn-accent);
+  border-color: var(--learn-accent);
+  color: #fff;
+}
+
+.learn-section {
+  margin: 1.6rem 0;
+}
+
+.learn-section-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 0.85rem;
+}
+
+.learn-muted {
+  color: var(--learn-muted);
+  margin: 0;
+}
+
+.learn-progress {
+  height: 10px;
+  background: #eadfce;
+  border-radius: 4px;
+  overflow: hidden;
+  min-width: 140px;
+}
+
+.learn-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--learn-accent);
+}
+
+.learn-path {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.learn-step {
+  background: var(--learn-card);
+  border: 1px solid var(--learn-line);
+  border-radius: 4px;
+  padding: 0.9rem 1rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.8rem;
+}
+
+.learn-step.is-done {
+  border-color: #9dccb0;
+  background: #f4fbf6;
+}
+
+.learn-step input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.25rem;
+  accent-color: var(--learn-accent);
+}
+
+.learn-step-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.45rem 0 0;
+}
+
+.learn-chip {
+  font-size: 0.78rem;
+  background: var(--learn-accent-soft);
+  border-color: transparent;
+}
+
+.learn-search {
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid var(--learn-line);
+  border-radius: 4px;
+  padding: 0.55rem 0.75rem;
+  background: #fff;
+  margin-bottom: 0.9rem;
+}
+
+.learn-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 0.85rem;
+}
+
+.learn-card {
+  background: var(--learn-card);
+  border: 1px solid var(--learn-line);
+  border-radius: 4px;
+  padding: 0.95rem 1rem 1rem;
+}
+
+.learn-card h3 {
+  margin-bottom: 0.35rem;
+}
+
+.learn-one {
+  margin: 0 0 0.7rem;
+}
+
+.learn-card h4 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--learn-muted);
+  margin: 0.7rem 0 0.25rem;
+}
+
+.learn-card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.learn-empty {
+  color: var(--learn-muted);
+  padding: 0.8rem 0;
+}
+
+.learn-quiz {
+  background: var(--learn-card);
+  border: 1px solid var(--learn-line);
+  border-radius: 4px;
+  padding: 1rem 1.05rem 1.1rem;
+  margin-bottom: 0.85rem;
+}
+
+.learn-quiz-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.learn-trace {
+  background: #f4f4f1;
+  color: #171717;
+  border: 1px solid #e5e5e0;
+  border-radius: 4px;
+  padding: 0.75rem 0.85rem;
+  overflow-x: auto;
+  margin: 0.7rem 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.learn-options {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.7rem 0;
+}
+
+.learn-option {
+  text-align: left;
+  border: 1px solid var(--learn-line);
+  background: #fff;
+  border-radius: 4px;
+  padding: 0.55rem 0.7rem;
+  cursor: pointer;
+}
+
+.learn-option:hover:not(:disabled) {
+  border-color: var(--learn-accent);
+}
+
+.learn-option:disabled {
+  cursor: default;
+}
+
+.learn-option.is-correct {
+  background: var(--learn-ok-soft);
+  border-color: #8fbf9e;
+}
+
+.learn-option.is-wrong {
+  background: var(--learn-bad-soft);
+  border-color: #e0a0a0;
+}
+
+.learn-feedback {
+  border-radius: 4px;
+  padding: 0.65rem 0.75rem;
+  margin-top: 0.4rem;
+}
+
+.learn-feedback.ok {
+  background: var(--learn-ok-soft);
+  color: var(--learn-ok);
+}
+
+.learn-feedback.bad {
+  background: var(--learn-bad-soft);
+  color: var(--learn-bad);
+}
+
+.learn-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 0.4rem 0 0.9rem;
+}
+
+.learn-score {
+  font-weight: 700;
+}
+
+.learn-lux {
+  background: var(--learn-card);
+  border: 1px solid var(--learn-line);
+  border-radius: 4px;
+  padding: 0.4rem 1rem 1rem;
+}
+
+.learn-lux details {
+  border-top: 1px solid var(--learn-line);
+  padding: 0.7rem 0;
+}
+
+.learn-lux details:first-of-type {
+  border-top: 0;
+}
+
+.learn-lux summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.learn-verified {
+  background: var(--learn-ok-soft);
+  border-radius: 4px;
+  padding: 0.8rem 0.9rem;
+  margin: 0.7rem 0;
+}
+
+.learn-unknown {
+  background: var(--learn-warn-soft);
+  border-radius: 4px;
+  padding: 0.8rem 0.9rem;
+  margin: 0.7rem 0;
+}
+
+.learn-note {
+  color: var(--learn-warn);
+  font-weight: 650;
+}
+
+/* Compact concept cards + collapsed extra practice traces (Chapter 5). */
+
+.learn-cards--compact {
+  gap: 0.7rem;
+}
+
+.learn-cards--compact .learn-card {
+  padding: 0.8rem 0.95rem 0.9rem;
+}
+
+.learn-more {
+  margin-top: 1rem;
+  border: 1px dashed var(--learn-line);
+  border-radius: 4px;
+  padding: 0.7rem 1rem 0.4rem;
+  background: var(--learn-card);
+}
+
+.learn-more summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--learn-accent);
+  padding: 0.25rem 0;
+}
+
+/* Shaky spots strip (before Open Questions for Lux). */
+
+.learn-shaky-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.learn-shaky-list li {
+  background: var(--learn-card);
+  border: 1px solid var(--learn-line);
+  border-radius: 4px;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .learning {
+    padding: 1rem 0.8rem 2.2rem;
+  }
+
+  .learn-section-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

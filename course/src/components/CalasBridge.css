@@ -1,0 +1,251 @@
+/* Shadow-Stack Lab — CALAS → SLICE bridge (scoped under .calas-bridge).
+   Light lab-notes palette: prose on the page background, hairlines only. */
+
+.calas-bridge {
+  --cb-ink: #171717;
+  --cb-muted: #555550;
+  --cb-paper: #faf9f6;
+  --cb-panel: #ffffff;
+  --cb-line: #e5e5e0;
+  --cb-teal: #3e5c76;
+  --cb-teal-ink: #33506b;
+  --cb-teal-soft: #eef2f5;
+  --cb-amber: #9a5b12;
+  --cb-amber-soft: #fbf3e4;
+  --cb-amber-line: #e5e5e0;
+  box-sizing: border-box;
+  color: var(--cb-ink);
+  background: transparent;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  padding: 1.25rem 0 1.75rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.calas-bridge *,
+.calas-bridge *::before,
+.calas-bridge *::after {
+  box-sizing: border-box;
+}
+
+.calas-bridge-head {
+  margin-bottom: 1.4rem;
+}
+
+.calas-bridge-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.calas-bridge-summary-card {
+  border-radius: 4px;
+  border: 1px solid var(--cb-line);
+  padding: 1rem 1.1rem;
+}
+
+.calas-bridge-summary-card.is-calas {
+  background: var(--cb-amber-soft);
+  border-color: var(--cb-amber-line);
+}
+
+.calas-bridge-summary-card.is-slice {
+  background: var(--cb-teal-soft);
+  border-color: var(--cb-line);
+}
+
+.calas-bridge-summary-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.calas-bridge-summary-card ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+}
+
+.calas-bridge-rows-lead {
+  margin-top: 1.1rem;
+  font-weight: 650;
+}
+
+.calas-bridge-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.7rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.calas-bridge-lead {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--cb-muted);
+}
+
+.calas-bridge-acronyms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--cb-line);
+  font-size: 0.85rem;
+  color: var(--cb-muted);
+}
+
+.calas-bridge-acronyms strong {
+  color: var(--cb-ink);
+}
+
+.calas-bridge-colheads {
+  display: grid;
+  grid-template-columns: 1fr 2.5rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+  padding: 0 0.25rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.calas-bridge-colhead.is-calas {
+  color: var(--cb-amber);
+}
+
+.calas-bridge-colhead.is-slice {
+  color: var(--cb-teal-ink);
+}
+
+.calas-bridge-arrow-head {
+  text-align: center;
+  color: var(--cb-teal);
+  font-size: 1.2rem;
+}
+
+.calas-bridge-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.calas-bridge-row {
+  border-top: 1px solid var(--cb-line);
+  padding-top: 1.25rem;
+}
+
+.calas-bridge-row-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: 0 0 0.7rem;
+  font-size: 1.08rem;
+  letter-spacing: -0.01em;
+}
+
+.calas-bridge-row-num {
+  flex-shrink: 0;
+  color: var(--cb-teal);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.calas-bridge-cells {
+  display: grid;
+  grid-template-columns: 1fr 2.5rem 1fr;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.calas-bridge-cell {
+  margin: 0;
+  border-radius: 4px;
+  border: 1px solid var(--cb-line);
+  padding: 1rem 1.05rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.calas-bridge-cell.is-calas {
+  background: var(--cb-amber-soft);
+  border-color: var(--cb-amber-line);
+}
+
+.calas-bridge-cell.is-slice {
+  background: var(--cb-teal-soft);
+  border-color: var(--cb-line);
+}
+
+.calas-bridge-cell-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.calas-bridge-cell.is-calas .calas-bridge-cell-label {
+  color: var(--cb-amber);
+}
+
+.calas-bridge-cell.is-slice .calas-bridge-cell-label {
+  color: var(--cb-teal-ink);
+}
+
+.calas-bridge-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--cb-teal);
+}
+
+.calas-bridge-sowhat {
+  margin: 0.7rem 0 0;
+  padding: 0.5rem 0.8rem;
+  border-left: 2px solid var(--cb-teal);
+  background: var(--cb-panel);
+  font-size: 0.92rem;
+}
+
+.calas-bridge-foot {
+  margin: 1rem 0 0;
+  color: var(--cb-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .calas-bridge {
+    padding: 1rem 0.8rem 1.25rem;
+  }
+
+  .calas-bridge-title {
+    font-size: 1.35rem;
+  }
+
+  /* Stack CALAS above SLICE; keep the arrow, rotated to point down. */
+  .calas-bridge-colheads {
+    display: none;
+  }
+
+  .calas-bridge-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .calas-bridge-cells {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .calas-bridge-arrow {
+    transform: rotate(90deg);
+    padding: 0.15rem 0;
+  }
+}

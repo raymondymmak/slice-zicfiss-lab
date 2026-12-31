@@ -1,0 +1,161 @@
+/* Project ladder — flat editorial flow on the page background, hairlines only. */
+
+.project-ladder {
+  --pl-ink: #171717;
+  --pl-muted: #555550;
+  --pl-line: #e5e5e0;
+  --pl-slate: #3e5c76;
+  --pl-amber: #9a5b12;
+  color: var(--pl-ink);
+  background: #faf9f6;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.25rem 0 2.5rem;
+  line-height: 1.6;
+}
+
+.project-ladder *,
+.project-ladder *::before,
+.project-ladder *::after {
+  box-sizing: border-box;
+}
+
+.project-ladder h2,
+.project-ladder h3,
+.project-ladder h4 {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.project-ladder h2 {
+  font-size: 1.6rem;
+  margin: 0 0 0.5rem;
+}
+
+.project-ladder h3 {
+  font-size: 1.25rem;
+  margin: 0 0 0.25rem;
+}
+
+.project-ladder h4 {
+  font-size: 0.95rem;
+  margin: 1.4rem 0 0.4rem;
+}
+
+.pl-lead {
+  color: var(--pl-muted);
+  margin: 0 0 0.4rem;
+}
+
+.pl-overall {
+  color: var(--pl-slate);
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.pl-project {
+  border-top: 1px solid var(--pl-line);
+  padding: 1.6rem 0 0.4rem;
+  margin-top: 1.6rem;
+}
+
+.pl-progress {
+  color: var(--pl-slate);
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+
+.pl-facts {
+  margin: 0 0 1.2rem;
+}
+
+.pl-facts > div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.4rem 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--pl-line);
+}
+
+.pl-facts dt {
+  color: var(--pl-slate);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding-top: 0.15rem;
+}
+
+.pl-facts dd {
+  margin: 0;
+}
+
+.pl-milestones {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pl-milestones li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--pl-line);
+}
+
+.pl-milestones li:first-child {
+  padding-top: 0.1rem;
+}
+
+.pl-milestones label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem;
+  align-items: start;
+  cursor: pointer;
+}
+
+.pl-milestones input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.3rem;
+  accent-color: var(--pl-slate);
+  cursor: pointer;
+}
+
+.pl-milestones input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--pl-slate);
+  outline-offset: 2px;
+}
+
+.pl-list {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.pl-list li {
+  margin: 0.3rem 0;
+}
+
+.pl-acceptance {
+  margin: 1.2rem 0 0;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--pl-slate);
+  font-weight: 600;
+}
+
+.pl-traps-head {
+  color: var(--pl-amber);
+}
+
+.pl-traps {
+  color: var(--pl-muted);
+}
+
+@media (max-width: 640px) {
+  .project-ladder {
+    padding: 1rem 0.8rem 2.2rem;
+  }
+
+  .pl-facts > div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+}

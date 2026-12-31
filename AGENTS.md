@@ -1,6 +1,6 @@
 # Agent instructions
 
-This repo is the Git-tracked lab notebook for RISC-V `zicfiss` / shadow-stack work. Each phase lives in its own numbered folder. The working trees live in Docker, not in this folder.
+This repo is the Git-tracked lab notebook for RISC-V `zicfiss` / shadow-stack work. Each phase lives in its own numbered folder. The working trees live in Docker, not in this folder. The interactive course lives in `course/`.
 
 ## Paths
 
@@ -20,13 +20,17 @@ Mount the repo root at `/host`. Keep Linux, OpenSBI, BusyBox, Spike, and build p
 
 ## What belongs in Git
 
-Commit only files written under `/host` / this repo: root `README.md`, `AGENTS.md`, `.gitignore`, and the numbered phase folders. Later phases get their own folder, README, agent notes, and logs.
+Commit only files written under `/host` / this repo: root `README.md`, `AGENTS.md`, `.gitignore`, `.dockerignore`, the numbered phase folders, and `course/`. Later phases get their own folder, README, agent notes, and logs.
 
 ## Phases
 
 - `01-spike-bringup/` — Spike + Linux `zicfiss` bring-up. Human write-up: `01-spike-bringup/README.md`. Durable commands and status: `01-spike-bringup/AGENTS.md`.
 - `02-shadow-unwinder/` — C99 offline shadow-stack unwinder. Put that phase's notes in its own folder when the work starts.
 - Later planned folders: `03-perf-integration/`, `04-chipyard-rtl/`, `05-firesim-eval/`.
+
+## Course
+
+`course/` is the Shadow-Stack Profiler Interactive Lab. Install, test, build, and run it on the host; see `course/README.md`. The lab Docker image has no Node.js. Do not put course files in the reserved phase folders `02`–`05`.
 
 ## Logging
 

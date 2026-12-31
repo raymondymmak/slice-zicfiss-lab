@@ -1,0 +1,88 @@
+/* Shadow-Stack Lab — teach-back self-check (scoped under .teachback).
+   Light lab-notes palette: prose on the page background, hairlines only. */
+
+.teachback {
+  --tb-ink: #171717;
+  --tb-muted: #555550;
+  --tb-card: #ffffff;
+  --tb-line: #e5e5e0;
+  --tb-accent: #3e5c76;
+  --tb-accent-soft: #eef2f5;
+  box-sizing: border-box;
+  color: var(--tb-ink);
+  background: transparent;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem 0 1.25rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.teachback *,
+.teachback *::before,
+.teachback *::after {
+  box-sizing: border-box;
+}
+
+.tb-prompt {
+  background: var(--tb-card);
+  border: 1px solid var(--tb-line);
+  border-radius: 4px;
+  padding: 0.95rem 1.05rem 1rem;
+}
+
+.tb-question {
+  margin: 0 0 0.7rem;
+  font-size: 0.98rem;
+}
+
+.tb-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.7rem;
+}
+
+.tb-btn {
+  border: 1px solid var(--tb-line);
+  background: #fff;
+  color: var(--tb-ink);
+  border-radius: 4px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.tb-btn:hover {
+  border-color: var(--tb-accent);
+}
+
+.tb-btn.is-active {
+  background: var(--tb-accent-soft);
+  border-color: var(--tb-accent);
+  color: var(--tb-accent);
+  font-weight: 700;
+}
+
+.tb-rubric {
+  border-top: 1px solid var(--tb-line);
+  padding-top: 0.6rem;
+}
+
+.tb-rubric summary {
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--tb-muted);
+}
+
+.tb-rubric ul {
+  margin: 0.55rem 0 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--tb-muted);
+}

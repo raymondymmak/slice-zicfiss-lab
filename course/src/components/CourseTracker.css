@@ -1,0 +1,62 @@
+/* Shadow-Stack Lab — course progress strip (scoped under .ct-root).
+   A quiet text line only: no card, no background panel, no badges. */
+
+.ct-root {
+  --ct-ink: #171717;
+  --ct-muted: #555550;
+  --ct-line: #e5e5e0;
+  --ct-slate: #3e5c76;
+  box-sizing: border-box;
+  color: var(--ct-muted);
+  background: transparent;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.ct-root *,
+.ct-root *::before,
+.ct-root *::after {
+  box-sizing: border-box;
+}
+
+.ct-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.75rem;
+  padding: 0.55rem 0 0.65rem;
+  border-bottom: 1px solid var(--ct-line);
+}
+
+.ct-review {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.4rem 0;
+}
+
+.ct-segment {
+  margin: 0;
+}
+
+.ct-refresh {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--ct-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ct-refresh:hover {
+  border-color: transparent;
+  color: var(--ct-ink);
+}
+
+.ct-refresh:focus-visible {
+  outline: 2px solid var(--ct-slate);
+  outline-offset: 2px;
+}
