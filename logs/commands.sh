@@ -295,3 +295,83 @@ find . | cpio -o -H newc > /work/initramfs.cpio
 # epc points at sspopchk ra, ra=0xdeadbeef, badaddr=0x3, cause=0x12
 # software-check / backward-CFI violation; smash_ra did not return
 
+# =============================================================================
+# 2026-12-30  container: Milestone 5 ssp watch, first GDB attempt
+# =============================================================================
+# gdb-multiarch is already in the image. openocd was not.
+apt-get update
+apt-get install -y openocd
+openocd --version
+# Open On-Chip Debugger 0.12.0
+
+riscv64-linux-gnu-objdump -d /work/fib_cfi | grep -A 15 "<fib>:"
+# fib sspush ra is at 0x10774
+# fib sspopchk t0 is at 0x107d6; GCC restored the return address into t0, not ra
+
+# Spike README spike.cfg uses "gdb report_data_abort enable", which OpenOCD
+# 0.12 rejects: invalid command name "gdb"
+# Retry without that line. OpenOCD then connected to --rbb-port=9824 and
+# gdb-multiarch attached on :3333.
+
+# openocd -f /work/spike.cfg
+# gdb-multiarch /work/fib_cfi
+#   target remote :3333
+#   hbreak *0x10774
+# Hardware assisted breakpoint 1 at 0x10774
+# Cannot insert hardware breakpoint 1
+# OpenOCD: The translation mode is not supported. (satp: 0xa0008000000835cb)
+# ssp was not recorded on this attempt.
+
+# =============================================================================
+# 2026-12-30  container: Milestone 5 ssp watch with spike -d --debug-cmd
+# =============================================================================
+# /init was changed temporarily to run /fib_cfi once, then restored.
+
+# first debug-cmd followed the short recipe:
+#   until pc 0 0x10774
+#   reg 0 ssp
+#   reg 0 ra
+#   r 1
+#   reg 0 ssp
+#   until pc 0 0x107d6
+#   r 2
+#   reg 0 ssp
+# ssp started at 0x00007fff81142000, ra=0x10554
+# r 1 took a store page fault on the first sspush, tval 0x00007fff81141ff8
+# ssp stayed 0x00007fff81142000
+# the first until pc 0x107d6 stopped at a nested fib return, not the outer frame
+
+# the first sspush can fault while Linux maps the shadow-stack page, so
+# wait until pc 0x10776 instead of r 1.
+# fib is recursive, and GCC also turned part of it into a loop, so the
+# outer sspopchk is the hit whose t0 is the return address back to main.
+cat > /tmp/ssp_check.cmd << "EOF"
+until pc 0 0x10774
+reg 0 ssp
+reg 0 ra
+until pc 0 0x10776
+reg 0 ssp
+until reg 0 t0 0x10554
+until pc 0 0x107d6
+reg 0 t0
+reg 0 ssp
+r 2
+reg 0 ssp
+q
+EOF
+
+LAB_ISA=rv64imafdcbv_zic64b_zicbom_zicbop_zicboz_ziccamoa_ziccif_zicclsm_ziccrse_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zimop_zmmul_za64rs_zaamo_zalrsc_zawrs_zfa_zfhmin_zca_zcb_zcd_zcmop_zba_zbb_zbs_zkt_zvbb_zve32f_zve32x_zve64d_zve64f_zve64x_zvfhmin_zvkb_zvkt_zvl128b_zvl32b_zvl64b_supm_zicfiss_zicfilp_zkr_sstc
+
+/work/install/bin/spike -d --debug-cmd=/tmp/ssp_check.cmd \
+  --isa="$LAB_ISA" \
+  --kernel /work/linux/arch/riscv/boot/Image \
+  --initrd /work/initramfs.cpio \
+  /work/opensbi/build/platform/generic/firmware/fw_jump.elf
+# register dumps go to stderr; capture with 2>&1
+# Shadow stack status: 0x1 (enabled=1)
+# ssp before sspush: 0x00007fffb437e000
+# ra:               0x0000000000010554
+# ssp after sspush: 0x00007fffb437dff8   # dropped by 8
+# outer sspopchk t0=0x10554, ssp=0x00007fffb437dff8
+# after sspopchk/ret: ssp=0x00007fffb437e000  # restored
+
