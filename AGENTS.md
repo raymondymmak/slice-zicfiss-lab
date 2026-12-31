@@ -49,18 +49,36 @@ Boot artifacts:
 - firmware: `/work/opensbi/build/platform/generic/firmware/fw_jump.elf`
 - initrd: `/work/initramfs.cpio`
 
-Intended Spike boot:
+Lab ISA is the Ubuntu GCC 15 / glibc default plus CFI and boot extras:
 
 ```bash
-/work/install/bin/spike --isa=rv64gc_zicfiss \
+LAB_ISA=rv64imafdcbv_zic64b_zicbom_zicbop_zicboz_ziccamoa_ziccif_zicclsm_ziccrse_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zimop_zmmul_za64rs_zaamo_zalrsc_zawrs_zfa_zfhmin_zca_zcb_zcd_zcmop_zba_zbb_zbs_zkt_zvbb_zve32f_zve32x_zve64d_zve64f_zve64x_zvfhmin_zvkb_zvkt_zvl128b_zvl32b_zvl64b_supm_zicfiss_zicfilp_zkr_sstc
+```
+
+Compile userspace with `-march=$LAB_ISA -mabi=lp64d`. Check object files, not only the linked binary: static glibc merges its own fat `Tag_RISCV_arch` into the executable. Ubuntu static libc also executes vector instructions, so Spike must keep `v` even if BusyBox itself is compiled narrowly.
+
+BusyBox rebuild:
+
+```bash
+cd /work/busybox
+make ARCH=riscv CROSS_COMPILE=riscv64-linux-gnu- EXTRA_CFLAGS="-march=$LAB_ISA -mabi=lp64d"
+```
+
+Working Spike boot:
+
+```bash
+/work/install/bin/spike \
+  --isa="$LAB_ISA" \
   --kernel /work/linux/arch/riscv/boot/Image \
   --initrd /work/initramfs.cpio \
   /work/opensbi/build/platform/generic/firmware/fw_jump.elf
 ```
 
+`--isa=rv64gc_zicfiss` is too narrow. It panics in `extract_entropy` on `rdtime`. A later userspace crash on `vsetivli` / `c.lbu` came from GCC 15 defaults and static glibc.
+
 ## Current status
 
-Spike, the CFI kernel `Image`, OpenSBI, and the initramfs are built. The first boot reached OpenSBI and Linux, then panicked at `t=0` with an illegal instruction in `extract_entropy` (`badaddr: c01027f3`). The init shell has not been reached. Record the cause and fix in `logs/commands.sh` after it is known.
+BusyBox was rebuilt with `$LAB_ISA`. Linux with `CONFIG_RISCV_USER_CFI=y` boots on Spike to the initramfs shell with the same ISA. Verified with `echo SHELL_PROMPT_OK` and `uname -a`. Later CFI test programs should use the same `-march`.
 
 ## Logging
 

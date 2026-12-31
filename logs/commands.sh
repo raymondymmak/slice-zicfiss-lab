@@ -81,3 +81,130 @@ make install
 
 # Next clone, fetch submodules up front:
 # git clone --recursive https://github.com/riscv-software-src/riscv-isa-sim.git
+
+# =============================================================================
+# 2026-12-30  container: Zicfiss codegen checks
+# =============================================================================
+
+/work/install/bin/spike --help | head -n 10
+/work/install/bin/spike --isa=rv64gc_zicfiss --help | head -n 5
+echo 'int g(int); int f(int x){return g(x)+1;}' | riscv64-linux-gnu-gcc -O2 -march=rv64gc_zicfiss -fcf-protection=return -x c -S -o - -
+# assembly for f contained sspush and sspopchk
+
+# =============================================================================
+# 2026-12-30  container: Linux + OpenSBI + BusyBox initramfs in /work
+# =============================================================================
+
+cd /work
+git clone --depth 1 https://github.com/torvalds/linux.git linux
+git clone --depth 1 https://github.com/riscv-software-src/opensbi.git opensbi
+git clone --depth 1 https://github.com/mirror/busybox.git busybox
+
+cd /work/linux
+make ARCH=riscv CROSS_COMPILE=riscv64-linux-gnu- defconfig
+./scripts/config --enable CONFIG_RISCV_USER_CFI
+./scripts/config --enable CONFIG_MMU
+./scripts/config --enable CONFIG_BINFMT_ELF
+./scripts/config --enable CONFIG_BLK_DEV_INITRD
+./scripts/config --enable CONFIG_DEVTMPFS
+./scripts/config --enable CONFIG_DEVTMPFS_MOUNT
+./scripts/config --enable CONFIG_TMPFS
+./scripts/config --enable CONFIG_PROC_FS
+./scripts/config --enable CONFIG_SYSFS
+./scripts/config --enable CONFIG_SERIAL_EARLYCON
+./scripts/config --enable CONFIG_HVC_RISCV_SBI
+./scripts/config --enable CONFIG_RISCV_SBI
+make ARCH=riscv CROSS_COMPILE=riscv64-linux-gnu- olddefconfig
+grep -E 'CONFIG_RISCV_USER_CFI=' .config
+# CONFIG_RISCV_USER_CFI=y
+make -j$(nproc) ARCH=riscv CROSS_COMPILE=riscv64-linux-gnu- Image
+
+cd /work/opensbi
+make -j$(nproc) CROSS_COMPILE=riscv64-linux-gnu- PLATFORM=generic
+
+cd /work/busybox
+make ARCH=riscv CROSS_COMPILE=riscv64-linux-gnu- defconfig
+sed -i "s/# CONFIG_STATIC is not set/CONFIG_STATIC=y/" .config
+# first full BusyBox build failed on CONFIG_TC and SHA1_HWACCEL against this userspace header set
+sed -i "s/^CONFIG_TC=y/# CONFIG_TC is not set/" .config
+make -j$(nproc) ARCH=riscv CROSS_COMPILE=riscv64-linux-gnu- oldconfig </dev/null
+make -j$(nproc) ARCH=riscv CROSS_COMPILE=riscv64-linux-gnu-
+
+# pack /work/initramfs with BusyBox, /init, and /dev/console /dev/null /dev/ttyS0
+# then: find . | cpio -o -H newc > /work/initramfs.cpio
+
+# =============================================================================
+# 2026-12-30  container: Spike boot ISA gotchas
+# =============================================================================
+
+/work/install/bin/spike --isa=rv64gc_zicfiss \
+  --kernel /work/linux/arch/riscv/boot/Image \
+  --initrd /work/initramfs.cpio \
+  /work/opensbi/build/platform/generic/firmware/fw_jump.elf
+# Kernel panic in extract_entropy: badaddr c01027f3 = rdtime
+# --isa=rv64gc_zicfiss omitted zicntr, so the time CSR was illegal
+
+/work/install/bin/spike \
+  --isa=rv64gc_zba_zbb_zbs_zicntr_zihpm_zkr_zimop_zcmop_zicfiss_sstc \
+  --kernel /work/linux/arch/riscv/boot/Image \
+  --initrd /work/initramfs.cpio \
+  /work/opensbi/build/platform/generic/firmware/fw_jump.elf
+# Linux reached Run /init, then BusyBox died on vsetivli
+# GCC 15 default -march includes V; this --isa did not
+
+/work/install/bin/spike \
+  --isa=rv64gcv_zba_zbb_zbs_zicntr_zihpm_zkr_zimop_zcmop_zicfiss_sstc \
+  --kernel /work/linux/arch/riscv/boot/Image \
+  --initrd /work/initramfs.cpio \
+  /work/opensbi/build/platform/generic/firmware/fw_jump.elf
+# BusyBox then died on c.lbu (Zcb). GCC 15 default -march also includes zcb
+
+/work/install/bin/spike \
+  --isa=rv64gcv_zba_zbb_zbc_zbs_zcb_zic64b_zicbom_zicbop_zicboz_zicntr_zicond_zihintpause_zihpm_zimop_zcmop_zawrs_zfa_zfhmin_zkt_zkr_zvbb_zicfiss_sstc \
+  --kernel /work/linux/arch/riscv/boot/Image \
+  --initrd /work/initramfs.cpio \
+  /work/opensbi/build/platform/generic/firmware/fw_jump.elf
+# reached initramfs shell:
+# zicfiss-lab initramfs: userspace is up
+# ~ # echo SHELL_PROMPT_OK
+# SHELL_PROMPT_OK
+# ~ # uname -a
+# Linux (none) 7.4.0-gf69035c81d74 ... riscv64 GNU/Linux
+# Spike stays in the panic/shell spin until timeout unless you poweroff or kill it.
+
+# =============================================================================
+# 2026-12-30  container: pin lab ISA and rebuild BusyBox (Option B)
+# =============================================================================
+# Narrowing -march works for object files, but Ubuntu static glibc is built
+# for the toolchain default and executes vector instructions. Linked binaries
+# also inherit glibc Tag_RISCV_arch. Lab ISA is therefore the GCC default
+# plus zicfiss, zicfilp, zkr, and sstc.
+
+LAB_ISA=rv64imafdcbv_zic64b_zicbom_zicbop_zicboz_ziccamoa_ziccif_zicclsm_ziccrse_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zimop_zmmul_za64rs_zaamo_zalrsc_zawrs_zfa_zfhmin_zca_zcb_zcd_zcmop_zba_zbb_zbs_zkt_zvbb_zve32f_zve32x_zve64d_zve64f_zve64x_zvfhmin_zvkb_zvkt_zvl128b_zvl32b_zvl64b_supm_zicfiss_zicfilp_zkr_sstc
+
+# first rebuild attempt passed CFLAGS="-march=..." and failed to link:
+# relocation truncated to fit: R_RISCV_JAL against `__sigjmp_save'
+# keep BusyBox default CFLAGS and pass the ISA through EXTRA_CFLAGS
+
+cd /work/busybox
+make ARCH=riscv CROSS_COMPILE=riscv64-linux-gnu- clean
+make -j$(nproc) ARCH=riscv CROSS_COMPILE=riscv64-linux-gnu- \
+  EXTRA_CFLAGS="-march=${LAB_ISA} -mabi=lp64d"
+riscv64-linux-gnu-readelf -A libbb/xfuncs_printf.o | grep Tag_RISCV_arch
+# object now includes zicfilp1p0_zicfiss1p0_..._zkr1p0_..._sstc1p0
+
+cp /work/busybox/busybox /work/initramfs/bin/busybox
+cd /work/initramfs
+find . | cpio -o -H newc > /work/initramfs.cpio
+
+/work/install/bin/spike \
+  --isa="$LAB_ISA" \
+  --kernel /work/linux/arch/riscv/boot/Image \
+  --initrd /work/initramfs.cpio \
+  /work/opensbi/build/platform/generic/firmware/fw_jump.elf
+# reached initramfs shell:
+# zicfiss-lab initramfs: userspace is up
+# ~ # echo SHELL_PROMPT_OK
+# SHELL_PROMPT_OK
+# ~ # uname -a
+# Linux (none) 7.4.0-gf69035c81d74 ... riscv64 GNU/Linux
