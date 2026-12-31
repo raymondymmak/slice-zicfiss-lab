@@ -208,3 +208,90 @@ find . | cpio -o -H newc > /work/initramfs.cpio
 # SHELL_PROMPT_OK
 # ~ # uname -a
 # Linux (none) 7.4.0-gf69035c81d74 ... riscv64 GNU/Linux
+
+# =============================================================================
+# 2026-12-30  container: fib_cfi shadow-stack tests
+# =============================================================================
+# prctl is the Linux syscall in the C program, not a shell command.
+# Kernel 7.4.0 headers use 74/75/76, matching the fallbacks in fib_cfi.c.
+
+grep -E "PR_(GET|SET|LOCK)_SHADOW_STACK_STATUS|PR_SHADOW_STACK_" /work/linux/include/uapi/linux/prctl.h
+# PR_GET_SHADOW_STACK_STATUS      74
+# PR_SET_SHADOW_STACK_STATUS      75
+# PR_SHADOW_STACK_ENABLE         (1UL << 0)
+# PR_LOCK_SHADOW_STACK_STATUS      76
+
+LAB_ISA=rv64imafdcbv_zic64b_zicbom_zicbop_zicboz_ziccamoa_ziccif_zicclsm_ziccrse_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zimop_zmmul_za64rs_zaamo_zalrsc_zawrs_zfa_zfhmin_zca_zcb_zcd_zcmop_zba_zbb_zbs_zkt_zvbb_zve32f_zve32x_zve64d_zve64f_zve64x_zvfhmin_zvkb_zvkt_zvl128b_zvl32b_zvl64b_supm_zicfiss_zicfilp_zkr_sstc
+
+# first fib_cfi.c kept the naive smash:
+#   asm volatile ("li ra, 0xdeadbeef" ::: "ra");
+# and returned from main with shadow stacks still enabled.
+riscv64-linux-gnu-gcc -O2 -static \
+  -march="$LAB_ISA" -mabi=lp64d -fcf-protection=return \
+  /host/fib_cfi.c -o /work/fib_cfi
+riscv64-linux-gnu-objdump -d /work/fib_cfi | grep -A 25 "<fib>:"
+# fib starts with sspush ra; epilogue uses sspopchk t0 before jr t0
+# grep -A 25 stops before the epilogue, so dump the whole function
+riscv64-linux-gnu-objdump -d /work/fib_cfi | sed -n "/<fib>:/,/<smash_ra>:/p"
+riscv64-linux-gnu-objdump -d /work/fib_cfi | sed -n "/<smash_ra>:/,/^$/p"
+# GOTCHA: gcc restored the saved ra into t0 after the asm clobber, then
+# sspopchk t0 / jr t0. The smash never reached the CFI check.
+# Object file has GNU property CFI_SS; the static link dropped it because
+# glibc objects do not carry the same AND feature bits.
+
+cp /work/fib_cfi /work/initramfs/fib_cfi
+cd /work/initramfs
+find . | cpio -o -H newc > /work/initramfs.cpio
+
+/work/install/bin/spike \
+  --isa="$LAB_ISA" \
+  --kernel /work/linux/arch/riscv/boot/Image \
+  --initrd /work/initramfs.cpio \
+  /work/opensbi/build/platform/generic/firmware/fw_jump.elf
+# ~ # ls /fib_cfi
+# /fib_cfi
+# ~ # /fib_cfi
+# Shadow stack status: 0x1 (enabled=1)
+# fib(10) = 55
+# Segmentation fault
+# main sspush ran while SSE was off (zimop nop), then prctl enabled the
+# shadow stack, then main sspopchk faulted on the empty ssp
+# ~ # /fib_cfi --smash
+# Shadow stack status: 0x1 (enabled=1)
+# fib(10) = 55
+# Triggering intentional ra overwrite...
+# ERROR: smash_ra() returned! Shadow stack did NOT enforce!
+# Segmentation fault
+
+# fix: smash_ra sspopchk's the overwritten ra and does not return;
+# disable the shadow stack before main returns.
+riscv64-linux-gnu-gcc -O2 -static \
+  -march="$LAB_ISA" -mabi=lp64d -fcf-protection=return \
+  /host/fib_cfi.c -o /work/fib_cfi
+riscv64-linux-gnu-objdump -d /work/fib_cfi | sed -n "/<fib>:/,/<smash_ra>:/p"
+riscv64-linux-gnu-objdump -d /work/fib_cfi | sed -n "/<smash_ra>:/,/^$/p"
+# smash_ra now ends with sspush, li ra 0xdeadbeef, sspopchk ra, ret
+
+cp /work/fib_cfi /work/initramfs/fib_cfi
+cd /work/initramfs
+find . | cpio -o -H newc > /work/initramfs.cpio
+
+/work/install/bin/spike \
+  --isa="$LAB_ISA" \
+  --kernel /work/linux/arch/riscv/boot/Image \
+  --initrd /work/initramfs.cpio \
+  /work/opensbi/build/platform/generic/firmware/fw_jump.elf
+# ~ # ls /fib_cfi
+# /fib_cfi
+# ~ # /fib_cfi
+# Shadow stack status: 0x1 (enabled=1)
+# fib(10) = 55
+# ~ # /fib_cfi --smash
+# Shadow stack status: 0x1 (enabled=1)
+# fib(10) = 55
+# Triggering intentional ra overwrite...
+# Segmentation fault
+# fib_cfi: unhandled signal 11 code 0xa  (SEGV_CPERR)
+# epc points at sspopchk ra, ra=0xdeadbeef, badaddr=0x3, cause=0x12
+# software-check / backward-CFI violation; smash_ra did not return
+
