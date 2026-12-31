@@ -1,0 +1,51 @@
+# Source: /work/spike-fib-cfi.log
+# Boot firmware and kernel printk before /init are omitted.
+zicfiss-lab initramfs: userspace is up
+
+/bin/sh: can't access tty; job control turned off
+~ # ls /fib_cfi
+/fib_cfi
+~ # /fib_cfi; echo CLEAN_EXIT:0
+Shadow stack status: 0x1 (enabled=1)
+fib(10) = 55
+CLEAN_EXIT:0
+~ # /fib_cfi --smash; echo SMASH_EXIT:0
+Shadow stack status: 0x1 (enabled=1)
+fib(10) = 55
+Triggering intentional ra overwrite...
+Segmentation fault
+SMASH_EXIT:0
+~ # [ 2559.892215] fib_cfi[54]: unhandled signal 11 code 0xa at 0x00000000000107ee in fib_cfi[7ee,10000+7a000]
+[ 2559.892225] CPU: 0 UID: 0 PID: 54 Comm: fib_cfi Not tainted 7.4.0-gf69035c81d74 #1 PREEMPT(lazy) 
+[ 2559.892235] Hardware name: ucbbar,spike-bare (DT)
+[ 2559.892235] epc : 00000000000107ee ra : 00000000deadbeef sp : 00007ffffc2eeb80
+[ 2559.892240]  gp : 0000000000091020 tp : 0000000035d96780 t0 : 0000000000000000
+[ 2559.892245]  t1 : 0000000000000000 t2 : 000000000008f598 s0 : 000000000008d0d0
+[ 2559.892250]  s1 : 0000000000000002 a0 : 0000000000000000 a1 : 0000000000000000
+[ 2559.892255]  a2 : 0000000000000000 a3 : 0000000000091530 a4 : 0000000000091530
+[ 2559.892260]  a5 : 0000000000000000 a6 : 0000000000000040 a7 : 0000000000000040
+[ 2559.892265]  s2 : 00007ffffc2eed68 s3 : 0000000000000002 s4 : 00007ffffc2eed68
+[ 2559.892270]  s5 : 00007ffffc2eed80 s6 : 0000000000000002 s7 : 000000000001067a
+[ 2559.892275]  s8 : 0000000000010240 s9 : 000000000000003a s10: 0000000000095610
+[ 2559.892280]  s11: 0000000000000000 t3 : 0000000000000000 t4 : 0000000000000004
+[ 2559.892285]  t5 : 000000000000000a t6 : 0000000000000000 ssp : 00007fff89db9ff8
+[ 2559.892290] status: 8000000200004620 badaddr: 0000000000000003 cause: 0000000000000012
+[ 2559.892300] Code: 6081 1141 e406 80b7 0003 809b ab70 00ba 8093 eef0 (c073) cdc0 
+echo AFTER_SMASH
+AFTER_SMASH
+~ #
+
+
+# Source: /tmp/ssp_check.log
+# spike -d --debug-cmd=/tmp/ssp_check.cmd ; register dumps on stderr.
+zicfiss-lab initramfs: userspace is up
+
+Shadow stack status: 0x1 (enabled=1)
+0x00007fffb437e000
+0x0000000000010554
+0x00007fffb437dff8
+0x0000000000010554
+0x00007fffb437dff8
+core   0: 0x00000000000107d6 (0x00006281) c.sspopchk t0
+core   0: 0x00000000000107d8 (0x00008282) c.jr    t0
+0x00007fffb437e000

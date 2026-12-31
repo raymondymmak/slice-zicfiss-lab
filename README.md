@@ -10,6 +10,8 @@ Reproducible Dockerized bring-up of **RISC-V `zicfiss` hardware shadow stacks** 
 | **Smashed-`ra` run (`/fib_cfi --smash`)** | Killed by `SIGSEGV` (`code 0xa` / `SEGV_CPERR`), `cause 0x12` (18), `badaddr 0x3`, `ra = 0xdeadbeef` at `sspopchk ra` |
 | **`ssp` trace (`spike -d --debug-cmd`)** | `0x00007fffb437e000` → `0x00007fffb437dff8` on `fib` `sspush`, back to `0x00007fffb437e000` after outer `sspopchk`/`ret` (`t0 = 0x10554`) |
 
+Raw captures are in `logs/verified_output.txt`. The kernel CFI lines from `.config` are in `logs/kernel_cfi.config`.
+
 ## Stack & Pinned Configuration
 
 - **Container:** Ubuntu 26.04, `riscv64-linux-gnu-gcc` (GCC 15, `-fcf-protection=return`)
@@ -81,4 +83,6 @@ find . | cpio -o -H newc > /work/initramfs.cpio
 - `Dockerfile` — reproducible toolchain environment
 - `fib_cfi.c` — clean and `--smash` `zicfiss` test program
 - `logs/commands.sh` — exact build, boot, capture commands, and the recorded outcomes
+- `logs/kernel_cfi.config` — `CONFIG_RISCV_USER_CFI=y` and related lines from the live kernel `.config`
+- `logs/verified_output.txt` — raw `/fib_cfi`, `/fib_cfi --smash`, and `ssp` trace excerpts
 - `AGENTS.md` — lab paths, durable commands, and current status

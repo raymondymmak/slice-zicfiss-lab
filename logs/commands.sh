@@ -375,3 +375,31 @@ LAB_ISA=rv64imafdcbv_zic64b_zicbom_zicbop_zicboz_ziccamoa_ziccif_zicclsm_ziccrse
 # outer sspopchk t0=0x10554, ssp=0x00007fffb437dff8
 # after sspopchk/ret: ssp=0x00007fffb437e000  # restored
 
+# =============================================================================
+# 2026-12-31  container: copy Git-visible proof excerpts to /host/logs
+# =============================================================================
+# The live captures already existed in the container:
+#   /work/linux/.config
+#   /work/spike-fib-cfi.log
+#   /tmp/ssp_check.log
+# Excerpted the CFI .config lines and the userspace portions of the two logs.
+# Boot firmware/kernel printk before /init was omitted so the Git files stay small.
+# ANSI color on `ls /fib_cfi` was stripped. CRLF from the Spike UART was normalized.
+
+grep -n -E "USER_CFI|USER_SHADOW|SHADOW_STACK|CONFIG_MMU=|CONFIG_64BIT=|CONFIG_RISCV_SBI=|CONFIG_BINFMT_ELF=|CONFIG_BLK_DEV_INITRD=" /work/linux/.config
+# CONFIG_BLK_DEV_INITRD=y
+# CONFIG_64BIT=y
+# CONFIG_RISCV_SBI=y
+# CONFIG_MMU=y
+# CONFIG_RISCV_USER_CFI=y
+# CONFIG_BINFMT_ELF=y
+# CONFIG_ARCH_HAS_USER_SHADOW_STACK=y
+
+# wrote /host/logs/kernel_cfi.config from those live .config lines
+# wrote /host/logs/verified_output.txt from the userspace tails of
+#   /work/spike-fib-cfi.log and /tmp/ssp_check.log
+# smash dump in that capture: signal 11 code 0xa, ra=0xdeadbeef,
+#   epc=0x107ee (sspopchk ra), badaddr=0x3, cause=0x12
+# SMASH_EXIT:0 in the log is the capture script echo after the child died
+# ssp trace: 0x00007fffb437e000 -> 0x00007fffb437dff8 -> 0x00007fffb437e000
+

@@ -20,7 +20,7 @@ Image `zicfiss-lab` is Ubuntu 26.04 with GCC 15 RISC-V cross tools. Rebuild from
 
 ## What belongs in Git
 
-Commit only files written under `/host` / this repo: `Dockerfile`, `AGENTS.md`, `logs/commands.sh`, and later `artifacts/` or `proofs/` if asked.
+Commit only files written under `/host` / this repo: `Dockerfile`, `AGENTS.md`, `logs/commands.sh`, `logs/kernel_cfi.config`, `logs/verified_output.txt`, and later `artifacts/` or `proofs/` if asked.
 
 Keep Linux, OpenSBI, BusyBox, Spike, and build products in `/work`. The Mac volume is case-insensitive; kernel trees need the case-sensitive `/work` volume.
 
