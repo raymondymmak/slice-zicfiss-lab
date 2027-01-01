@@ -15,16 +15,19 @@ import Learning from './components/Learning';
 /**
  * Single linear waterfall: one top-to-bottom scroll, five chapters, every
  * chapter always visible — no tabs, no mode switches, nothing hidden.
- * The sticky bar only reports scroll progress and jumps between chapters;
- * it never hides content.
+ * One sticky bar reports scroll progress, jumps to parts and chapters,
+ * and shows course totals. It never hides content.
  */
 
-const CHAPTERS = [
-  { n: 1, label: '1 · Calas → SLICE', href: '#calas-bridge' },
-  { n: 2, label: '2 · The Problem', href: '#debugger' },
-  { n: 3, label: '3 · Profiling', href: '#perf-lab' },
-  { n: 4, label: '4 · Laptop → Chip', href: '#pipeline' },
-  { n: 5, label: '5 · Trace Check', href: '#learning' },
+const JUMPS = [
+  { href: '#part1', label: 'Part I · Foundations', chapter: 1 },
+  { href: '#calas-bridge', label: '1 · Calas → SLICE', chapter: 1 },
+  { href: '#debugger', label: '2 · The Problem', chapter: 2 },
+  { href: '#perf-lab', label: '3 · Profiling', chapter: 3 },
+  { href: '#pipeline', label: '4 · Laptop → Chip', chapter: 4 },
+  { href: '#projects', label: 'Part II · Projects', chapter: null },
+  { href: '#research', label: 'Part III · Research', chapter: null },
+  { href: '#learning', label: '5 · Trace Check', chapter: 5 },
 ] as const;
 
 const CHAPTER_BY_ID: Record<string, number> = {
@@ -94,26 +97,23 @@ export default function App() {
         </p>
       </header>
 
-      <div className="waterfall-progress">
-        <nav className="wp-links" aria-label="Chapters">
-          {CHAPTERS.map((c) => (
-            <a key={c.n} href={c.href} className={active === c.n ? 'is-active' : undefined}>
-              {c.label}
+      <div className="top-bar">
+        <nav className="top-bar-links" aria-label="Course sections">
+          {JUMPS.map((jump) => (
+            <a
+              key={jump.href}
+              href={jump.href}
+              className={jump.chapter !== null && active === jump.chapter ? 'is-active' : undefined}
+            >
+              {jump.label}
             </a>
           ))}
         </nav>
-        <div className="wp-bar" aria-hidden="true">
+        <div className="top-bar-progress" aria-hidden="true">
           <span style={{ width: `${pct}%` }} />
         </div>
-        <nav className="wp-parts" aria-label="Course parts">
-          <a href="#part1">Part I · Foundations</a>
-          <a href="#projects">Part II · Build-to-Learn Projects</a>
-          <a href="#research">Part III · Research Frontier &amp; Reading Map</a>
-          <a href="#learning">Review &amp; Open Questions</a>
-        </nav>
+        <CourseTracker />
       </div>
-
-      <CourseTracker />
 
       <main>
         <section id="part1">

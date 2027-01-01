@@ -23,6 +23,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 8.5rem;
 }
 
 body {
@@ -89,81 +90,72 @@ a:focus-visible {
   font-size: 1.02rem;
 }
 
-/* Sticky progress + chapter jump links (never hides content). */
+/* One sticky top bar: jump links, scroll progress, and course totals. */
 
-.waterfall-progress {
+.top-bar {
   position: sticky;
   top: 0;
   z-index: 50;
   background: var(--page);
   border-bottom: 1px solid var(--line);
-  padding: 0.6rem 0 0.65rem;
+  padding: 0.55rem 0 0.6rem;
   margin-bottom: 0.5rem;
 }
 
-.wp-links {
+.top-bar-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1.1rem;
+  gap: 0.35rem 1rem;
   justify-content: center;
 }
 
-.wp-links a {
+.top-bar-links a {
   color: var(--muted);
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
 }
 
-.wp-links a:hover,
-.wp-links a:focus-visible {
+.top-bar-links a:hover,
+.top-bar-links a:focus-visible {
   color: var(--ink);
 }
 
-.wp-links a.is-active {
+.top-bar-links a.is-active {
   color: var(--slate);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.wp-bar {
+.top-bar-progress {
   height: 2px;
   background: var(--line);
-  margin-top: 0.55rem;
+  margin-top: 0.5rem;
 }
 
-.wp-bar span {
+.top-bar-progress span {
   display: block;
   height: 100%;
   background: var(--slate);
   transition: width 0.1s linear;
 }
 
-.wp-parts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 1.1rem;
+.top-bar .ct-strip {
   justify-content: center;
-  margin-top: 0.5rem;
-}
-
-.wp-parts a {
-  color: var(--muted);
-  font-size: 0.82rem;
-  text-decoration: none;
-}
-
-.wp-parts a:hover,
-.wp-parts a:focus-visible {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  border-bottom: none;
+  padding: 0.4rem 0 0;
 }
 
 /* Chapters — plain numbered headings, hairline rules, prose on page bg. */
 
-.lab-anchor {
-  scroll-margin-top: 4.5rem;
+.lab-anchor,
+#part1,
+#calas-bridge,
+#projects,
+#research,
+#learning,
+#hardware-bridge {
+  scroll-margin-top: 8.5rem;
 }
 
 .chapter-head {
@@ -221,5 +213,28 @@ td {
 @media (max-width: 640px) {
   .app {
     padding: 1.5rem 1rem 2.5rem;
+  }
+
+  html {
+    scroll-padding-top: 12rem;
+  }
+
+  .lab-anchor,
+  #part1,
+  #calas-bridge,
+  #projects,
+  #research,
+  #learning,
+  #hardware-bridge {
+    scroll-margin-top: 12rem;
+  }
+
+  .top-bar-links {
+    justify-content: flex-start;
+    gap: 0.4rem 0.85rem;
+  }
+
+  .top-bar-links a {
+    font-size: 0.84rem;
   }
 }

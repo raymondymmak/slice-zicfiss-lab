@@ -20,7 +20,7 @@ Mount the repo root at `/host`. Keep Linux, OpenSBI, BusyBox, Spike, and build p
 
 ## What belongs in Git
 
-Commit only files written under `/host` / this repo: root `README.md`, `AGENTS.md`, `.gitignore`, `.dockerignore`, the numbered phase folders, and `course/`. Later phases get their own folder, README, agent notes, and logs.
+Commit only files written under `/host` / this repo: root `README.md`, `AGENTS.md`, `.gitignore`, `.dockerignore`, `.github/`, the numbered phase folders, and `course/`. Later phases get their own folder, README, agent notes, and logs.
 
 ## Phases
 
