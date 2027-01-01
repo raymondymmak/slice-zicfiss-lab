@@ -13,5 +13,6 @@ Working trees live in the Docker volume at `/work`. This Git repo is mounted in 
 | `03-perf-integration/` | Planned | Planned |
 | `04-chipyard-rtl/` | Planned | Planned |
 | `05-firesim-eval/` | Planned | Planned |
+| [`course/`](course/) | Shadow-Stack Profiler Interactive Lab (Vite + React) | Present |
 
-Project 1 details, reproduce steps, and proofs are in [`01-spike-bringup/README.md`](01-spike-bringup/README.md).
+Project 1 details, reproduce steps, and proofs are in [`01-spike-bringup/README.md`](01-spike-bringup/README.md). The course install, test, build, and run commands are in [`course/README.md`](course/README.md). After this branch is merged to `main`, GitHub Pages publishes the course at https://raymondymmak.github.io/slice-zicfiss-lab/.

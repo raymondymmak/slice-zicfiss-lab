@@ -1,0 +1,419 @@
+/* Hardware Bridge — inline Chapter 4 continuation. Prefix: hb- */
+
+.hb-root {
+  color: inherit;
+  font: inherit;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0.25rem 1rem 2rem;
+}
+
+.hb-root *,
+.hb-root *::before,
+.hb-root *::after {
+  box-sizing: border-box;
+}
+
+.hb-header h2 {
+  margin: 0.15rem 0 0.5rem;
+  font-size: 1.45rem;
+  line-height: 1.25;
+}
+
+.hb-intro,
+.hb-journey-summary,
+.hb-compare-lead,
+.hb-auto,
+.hb-col p,
+.hb-compare-row p,
+.hb-firesim p,
+.hb-detail-short,
+.hb-step-status,
+.hb-path-line {
+  line-height: 1.55;
+}
+
+.hb-intro {
+  margin: 0 0 1.15rem;
+  max-width: 48rem;
+}
+
+.hb-path-line {
+  margin: 0 0 0.45rem;
+  max-width: 48rem;
+}
+
+.hb-path {
+  font: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  opacity: 0.72;
+}
+
+.hb-path--current {
+  opacity: 1;
+  text-decoration-thickness: 2px;
+}
+
+.hb-journey-summary {
+  margin: 0 0 1rem;
+  max-width: 48rem;
+}
+
+.hb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.hb-btn,
+.hb-chip {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.hb-btn {
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.45rem 0.8rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.65);
+  background: rgba(148, 163, 184, 0.14);
+}
+
+.hb-btn--primary {
+  border-color: #3e5c76;
+  background: rgba(59, 130, 246, 0.16);
+}
+
+.hb-btn:hover:not(:disabled),
+.hb-chip:hover {
+  background: rgba(148, 163, 184, 0.28);
+}
+
+.hb-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.hb-btn:focus-visible,
+.hb-path:focus-visible,
+.hb-chip:focus-visible {
+  outline: 2px solid #3e5c76;
+  outline-offset: 2px;
+}
+
+.hb-step-status {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.hb-pipe {
+  position: relative;
+  padding-top: 2rem;
+  margin-bottom: 0.85rem;
+}
+
+.hb-token {
+  position: absolute;
+  top: 0;
+  left: calc((100% / 5) * var(--hb-stage) + (100% / 10));
+  transform: translateX(-50%);
+  transition: left 0.35s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hb-token {
+  display: inline-block;
+  padding: 0.12rem 0.5rem;
+  border-radius: 4px;
+  background: #33506b;
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.hb-token::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 0;
+  margin: 0.1rem auto 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #33506b;
+}
+
+.hb-stages {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+}
+
+.hb-stage-item {
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 0.25rem;
+}
+
+.hb-stage-arrow {
+  display: none;
+}
+
+.hb-chip {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12rem;
+  padding: 0.55rem 0.3rem 0.6rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.hb-chip--passed {
+  border-color: rgba(22, 163, 74, 0.55);
+}
+
+.hb-chip--current {
+  border-color: #3e5c76;
+  outline: 2px solid #3e5c76;
+  outline-offset: 1px;
+  background: rgba(59, 130, 246, 0.14);
+}
+
+.hb-chip-index {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.72rem;
+  font-weight: 800;
+  opacity: 0.7;
+}
+
+.hb-chip-name {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.hb-chip-key {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.hb-auto {
+  margin: 0 0 1rem;
+  max-width: 52rem;
+}
+
+.hb-detail {
+  margin-bottom: 1.35rem;
+}
+
+.hb-detail-label {
+  margin: 0;
+  font-size: 0.85rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #555550;
+}
+
+.hb-detail-head h3 {
+  margin: 0.15rem 0 0.25rem;
+  font-size: 1.2rem;
+}
+
+.hb-detail-short {
+  margin: 0 0 0.85rem;
+}
+
+.hb-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.25rem;
+}
+
+.hb-col h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.92rem;
+}
+
+.hb-col p {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.hb-detail--key .hb-col--hook h4 {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.hb-compare h3,
+.hb-contrast h3,
+.hb-firesim h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.15rem;
+}
+
+.hb-contrast {
+  margin: 1.35rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e5e0;
+  max-width: 52rem;
+}
+
+.hb-contrast-lead,
+.hb-contrast-note {
+  margin: 0 0 0.85rem;
+  line-height: 1.55;
+  max-width: 50rem;
+}
+
+.hb-contrast-note {
+  margin: 0.7rem 0 0;
+  font-size: 0.9rem;
+  color: #555550;
+}
+
+.hb-table-wrap {
+  overflow-x: auto;
+  border-top: 1px solid #e5e5e0;
+  border-bottom: 1px solid #e5e5e0;
+}
+
+.hb-table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.hb-table caption {
+  caption-side: bottom;
+  text-align: left;
+  padding: 0.45rem 0 0.1rem;
+  font-size: 0.78rem;
+  color: #555550;
+}
+
+.hb-table th,
+.hb-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.5rem 0.55rem;
+  border-bottom: 1px solid #e5e5e0;
+  background: transparent;
+  color: #171717;
+}
+
+.hb-table thead th {
+  font-weight: 700;
+}
+
+.hb-table tbody th {
+  font-weight: 700;
+  min-width: 9rem;
+}
+
+.hb-compare-lead {
+  margin: 0 0 0.9rem;
+  max-width: 50rem;
+}
+
+.hb-compare-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-width: 52rem;
+}
+
+.hb-compare-row h4 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.65rem;
+}
+
+.hb-compare-kind {
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+.hb-compare-row p {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.hb-firesim {
+  margin-top: 1.35rem;
+  max-width: 50rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.hb-firesim p {
+  margin: 0;
+}
+
+@media (max-width: 52rem) {
+  .hb-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .hb-pipe {
+    padding-top: 0;
+  }
+
+  .hb-token {
+    display: none;
+  }
+
+  .hb-stages {
+    grid-template-columns: 1fr;
+  }
+
+  .hb-chip {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.55rem;
+    padding: 0.55rem 0.75rem;
+  }
+
+  .hb-chip--current::after {
+    content: "● token";
+    margin-left: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-token {
+    transition: none;
+  }
+}

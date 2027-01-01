@@ -1,0 +1,146 @@
+/* Shadow-Stack Lab — overhead model (scoped under .overhead-model).
+   Light lab-notes palette: prose on the page background, hairlines only. */
+
+.overhead-model {
+  --om-ink: #171717;
+  --om-muted: #555550;
+  --om-card: #ffffff;
+  --om-line: #e5e5e0;
+  --om-accent: #3e5c76;
+  --om-amber: #9a5b12;
+  --om-grey: #6b7c8d;
+  box-sizing: border-box;
+  color: var(--om-ink);
+  background: transparent;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  padding: 1.25rem 0 1.75rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.overhead-model *,
+.overhead-model *::before,
+.overhead-model *::after {
+  box-sizing: border-box;
+}
+
+.om-title {
+  margin: 0 0 0.4rem;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.om-disclaimer {
+  margin: 0 0 1.1rem;
+  color: var(--om-muted);
+  font-size: 0.9rem;
+}
+
+.om-controls {
+  display: grid;
+  gap: 0.9rem;
+  background: var(--om-card);
+  border: 1px solid var(--om-line);
+  border-radius: 4px;
+  padding: 1rem 1.05rem;
+  margin-bottom: 1rem;
+}
+
+.om-control {
+  display: grid;
+  grid-template-columns: minmax(10rem, 14rem) 1fr;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.om-label {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.om-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  color: var(--om-muted);
+}
+
+.om-control input[type="range"] {
+  width: 100%;
+  accent-color: var(--om-accent);
+}
+
+.om-bars {
+  background: var(--om-card);
+  border: 1px solid var(--om-line);
+  border-radius: 4px;
+  padding: 1rem 1.05rem;
+  margin-bottom: 1rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.om-bar-row {
+  display: grid;
+  grid-template-columns: 10rem 1fr 4.5rem;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.9rem;
+}
+
+.om-bar-track {
+  display: block;
+  height: 0.65rem;
+  border-radius: 4px;
+  background: #f0efeb;
+  border: 1px solid var(--om-line);
+  overflow: hidden;
+}
+
+.om-bar-fill {
+  display: block;
+  height: 100%;
+}
+
+.om-bar-fill--fp {
+  background: var(--om-amber);
+}
+
+.om-bar-fill--dwarf {
+  background: var(--om-grey);
+}
+
+.om-bar-fill--shadow {
+  background: var(--om-accent);
+}
+
+.om-bar-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.om-assumptions {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--om-muted);
+  font-size: 0.88rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+@media (max-width: 640px) {
+  .overhead-model {
+    padding: 1rem 0.8rem 1.5rem;
+  }
+
+  .om-control,
+  .om-bar-row {
+    grid-template-columns: 1fr;
+  }
+
+  .om-bar-value {
+    text-align: left;
+  }
+}
