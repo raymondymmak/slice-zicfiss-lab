@@ -1,16 +1,16 @@
-# Project 1 agent notes
+# Project 1A agent notes
 
-Spike + Linux 7.4.0 (`CONFIG_RISCV_USER_CFI=y`) `zicfiss` bring-up. Repo-wide paths and Git rules are in `../AGENTS.md`.
+Spike + Linux 7.4.0 (`CONFIG_RISCV_USER_CFI=y`) `zicfiss` bring-up (complete). Repo-wide paths and Git rules are in `../AGENTS.md`.
 
 ## Docker
 
-Image `zicfiss-lab` is Ubuntu 26.04 with GCC 15 RISC-V cross tools. Rebuild from the repo root, then replace the container while keeping the `zicfiss-work` volume:
+Image `zicfiss-lab` is Ubuntu 26.04 with GCC 15 RISC-V cross tools. The `Dockerfile` now lives at the repo root (shared environment, also used by Project 1B). Rebuild from the repo root, then replace the container while keeping the `zicfiss-work` volume:
 
 ```bash
-docker build -t zicfiss-lab -f 01-spike-bringup/Dockerfile .
+docker build -t zicfiss-lab .
 ```
 
-The Project 1 test program is `/host/01-spike-bringup/fib_cfi.c`.
+The Project 1A test program is `/host/01a-spike-bringup/fib_cfi.c`.
 
 ## Durable commands
 
@@ -66,8 +66,8 @@ Working Spike boot:
 
 ## Current status
 
-Project 1 is complete. Linux with `CONFIG_RISCV_USER_CFI=y` boots on Spike with `$LAB_ISA`. `/fib_cfi` enables the shadow stack and prints `fib(10) = 55`. `/fib_cfi --smash` is killed with `SEGV_CPERR`, `cause 0x12`, and `badaddr 0x3`. The `spike -d --debug-cmd` trace shows `ssp` drop by 8 on `sspush` and restore after the outer `sspopchk`/`ret`. Proofs are in `logs/kernel_cfi.config` and `logs/verified_output.txt`. Later CFI test programs should use the same `-march`.
+Project 1A is complete. Linux with `CONFIG_RISCV_USER_CFI=y` boots on Spike with `$LAB_ISA`. `/fib_cfi` enables the shadow stack and prints `fib(10) = 55`. `/fib_cfi --smash` is killed with `SEGV_CPERR`, `cause 0x12`, and `badaddr 0x3`. The `spike -d --debug-cmd` trace shows `ssp` drop by 8 on `sspush` and restore after the outer `sspopchk`/`ret`. Proofs are in `logs/kernel_cfi.config` and `logs/verified_output.txt`. Later CFI test programs should use the same `-march`.
 
 ## Logging
 
-Append every real Project 1 command to `logs/commands.sh` in this folder, including failures.
+Append every real Project 1A command to `logs/commands.sh` in this folder, including failures.

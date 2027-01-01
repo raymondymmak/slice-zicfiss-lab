@@ -427,3 +427,20 @@ git mv README.md 01-spike-bringup/README.md
 # Project 1 durable commands and status moved to 01-spike-bringup/AGENTS.md.
 # updated 01-spike-bringup/README.md layout to point at that phase AGENTS.md
 
+# =============================================================================
+# 2026-12-31  restructure for the 01a/01b split
+# =============================================================================
+# Historical entries above keep the old 01-spike-bringup/ paths on purpose;
+# they are the record of what ran at the time and are not rewritten.
+# Project 1A (Linux on Spike, complete) is now 01a-spike-bringup/.
+# Project 1B (bare-metal M-mode, scaffold only) is 01b-baremetal-spike/.
+# The shared Dockerfile moved to the repo root (see below).
+git mv 01-spike-bringup 01a-spike-bringup
+git mv 01a-spike-bringup/Dockerfile Dockerfile
+# Docker build from repo root is now: docker build -t zicfiss-lab .
+# fib_cfi compile path: /host/01a-spike-bringup/fib_cfi.c
+# Root README.md / AGENTS.md and 01a README.md / AGENTS.md updated to the
+# new paths. 01b-baremetal-spike/ scaffolded (README.md, AGENTS.md,
+# logs/commands.sh header only); no 1B code, logs, or results yet.
+# Project 2 (02-shadow-unwinder/) is paused until after 01b.
+
